@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { background: #00008b; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; font-family: sans-serif; }
+        button { font-size: 2rem; padding: 20px; cursor: pointer; }
+        #car { display: none; width: 200px; }
+        #fist { display: none; font-size: 100px; position: fixed; animation: punch 0.5s ease-out; }
+        @keyframes punch { from { right: -200px; } to { right: 50%; } }
+    </style>
+</head>
+<body>
+
+<button onclick="start()">оплатить штраф</button>
+<div id="result"></div>
+<img id="car" src="yellow_car.png" alt="машина"> <!-- замени путь -->
+<div id="fist">👊🏻</div>
+
+<script>
+    function start() {
+        document.getElementById('result').innerText = '👌🏻';
+        document.getElementById('car').style.display = 'block';
+        setTimeout(() => {
+            document.getElementById('fist').style.display = 'block';
+        }, 1000);
+    }
+</script>
+</body>
+</html>
