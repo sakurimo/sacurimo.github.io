@@ -16,9 +16,19 @@
         }
         button { font-size: 2rem; padding: 20px; cursor: pointer; background: #008080; color: white; border: none; z-index: 1; }
         .black-bg { background: black; display: none; margin-top: 20px; padding: 20px; }
-        #result { font-size: 200px; display: none; }
+        #result { font-size: 200px; display: none; color: white; }
         #car { width: 200px; }
-        #fist { display: none; font-size: 50px; position: fixed; animation: zoom 1.5s ease-in; }
+        #fist { display: none; font-size: 50px; position: fixed; animation: zoom 1.5s ease-in; pointer-events: none; }
+        #roof-text { 
+            position: fixed; 
+            top: 10px; 
+            left: 10px; 
+            background: black; 
+            color: white; 
+            font-size: 60px; /* Увеличено */
+            padding: 10px;  /* Добавлены отступы */
+            display: none; 
+        }
         @keyframes zoom { 
             from { transform: scale(0.1); opacity: 0; } 
             to { transform: scale(10); opacity: 1; } 
@@ -28,20 +38,30 @@
 <body>
 
 <button onclick="start()">оплатить штраф</button>
-<div id="container" class="black-bg">
+<div id="roof-text">чекни крышу)</div> <div id="container" class="black-bg">
     <div id="result">👌🏻</div>
     <img id="car" src="y_car.jpg" alt="машина">
 </div>
 <div id="fist">👊🏻</div>
 
 <script>
+    const fist = document.getElementById('fist');
+    const container = document.getElementById('container');
+    const result = document.getElementById('result');
+    const roofText = document.getElementById('roof-text');
+
     function start() {
-        document.getElementById('container').style.display = 'flex';
-        document.getElementById('result').style.display = 'block';
-        setTimeout(() => {
-            document.getElementById('fist').style.display = 'block';
-        }, 1000);
+        container.style.display = 'flex';
+        result.style.display = 'block';
+        roofText.style.display = 'block';
     }
+
+    document.addEventListener('click', () => {
+        fist.style.animation = 'none';
+        fist.offsetHeight; 
+        fist.style.animation = 'zoom 1.5s ease-in';
+        fist.style.display = 'block';
+    });
 </script>
 </body>
 </html>
