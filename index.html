@@ -2,24 +2,42 @@
 <html>
 <head>
     <style>
-        body { background: #00008b; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; font-family: sans-serif; }
-        button { font-size: 2rem; padding: 20px; cursor: pointer; }
-        #car { display: none; width: 200px; }
-        #fist { display: none; font-size: 100px; position: fixed; animation: punch 0.5s ease-out; }
-        @keyframes punch { from { right: -200px; } to { right: 50%; } }
+        body { 
+            background-image: url('back.jpg');
+            background-repeat: repeat;
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            font-family: sans-serif; 
+            overflow: hidden; 
+            margin: 0;
+        }
+        button { font-size: 2rem; padding: 20px; cursor: pointer; background: #008080; color: white; border: none; z-index: 1; }
+        .black-bg { background: black; display: none; margin-top: 20px; padding: 20px; }
+        #result { font-size: 200px; display: none; }
+        #car { width: 200px; }
+        #fist { display: none; font-size: 50px; position: fixed; animation: zoom 1.5s ease-in; }
+        @keyframes zoom { 
+            from { transform: scale(0.1); opacity: 0; } 
+            to { transform: scale(10); opacity: 1; } 
+        }
     </style>
 </head>
 <body>
 
 <button onclick="start()">оплатить штраф</button>
-<div id="result"></div>
-<img id="car" src="yellow_car.png" alt="машина"> <!-- замени путь -->
+<div id="container" class="black-bg">
+    <div id="result">👌🏻</div>
+    <img id="car" src="y_car.jpg" alt="машина">
+</div>
 <div id="fist">👊🏻</div>
 
 <script>
     function start() {
-        document.getElementById('result').innerText = '👌🏻';
-        document.getElementById('car').style.display = 'block';
+        document.getElementById('container').style.display = 'flex';
+        document.getElementById('result').style.display = 'block';
         setTimeout(() => {
             document.getElementById('fist').style.display = 'block';
         }, 1000);
